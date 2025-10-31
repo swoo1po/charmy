@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Charmberry Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <div class="container header-inner">
+    
+
+    <!-- Centered Logo -->
+    <div class="logo-container">
+      <a href="index.html">
+        <img src="PSD Share text style.png" alt="Charmberry Studio" class="logo">
+      </a>
+    </div>
+
+    <nav class="main-nav" id="nav">
+  <ul>
+    <li>
+      <a href="login1.html">
+        <img src="login1_imresizer (3).png" alt="Login">
+        <span class="nav-label">Login</span>
+      </a>
+    </li>
+    <li>
+      <a href="index.html">
+        <img src="home.png" alt="Home">
+        <span class="nav-label">Home</span>
+      </a>
+    </li>
+    <li>
+      <a href="shop.html">
+        <img src="shop.png" alt="Shop">
+        <span class="nav-label">Shop</span>
+      </a>
+    </li>
+    <li>
+      <a href="cart.html">
+        <img src="cart.png" alt="Cart">
+        <span class="nav-label">Cart</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+
+    <!-- Cute Glassy Menu Button -->
+    <button class="menu-btn" id="menuBtn">
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+    </button>
+
+  </div>
+</header>
+<main class="container section">
+  <h2>Our Products</h2>
+  <div class="grid products" style="
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 20px;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+  ">
+
+    <article class="product" id="product1" style="flex: 0 0 300px; scroll-snap-align: start;">
+      <a href="product.html" id="product1-image"
+         style="display:block;width:100%;padding-top:62%;
+                background:url('product designs/563073564_1583006276194611_254655474773055315_n_LE_upscale_magic_x4_strength_70_similarity_50_tone_enhance_30_color_enhance_30.png') center/cover no-repeat;
+                border-radius:8px;"></a>
+      <h3><a href="product.html">Black & White Bag Charm</a></h3>
+      <p class="price">₹150</p>
+      <button class="btn small add-to-cart" data-name="Black & White Bag Charm" data-price="150">Add to Cart</button>
+    </article>
+
+    <article class="product" id="product2" style="flex: 0 0 300px; scroll-snap-align: start;">
+      <a href="product2.html" id="product2-image"
+         style="display:block;width:100%;padding-top:62%;
+                background:url('https://via.placeholder.com/320x200/ffe0f0/333?text=Item+2') center/cover no-repeat;
+                border-radius:8px;"></a>
+      <h3><a href="product2.html">Product Two</a></h3>
+      <p class="price">₹30.00</p>
+      <button class="btn small add-to-cart" data-name="Product Two" data-price="30">Add to Cart</button>
+    </article>
+
+    <article class="product" id="product3" style="flex: 0 0 300px; scroll-snap-align: start;">
+      <a href="product3.html" id="product3-image"
+         style="display:block;width:100%;padding-top:62%;
+                background:url('https://via.placeholder.com/320x200/ffe0f0/333?text=Item+3') center/cover no-repeat;
+                border-radius:8px;"></a>
+      <h3><a href="product3.html">Product Three</a></h3>
+      <p class="price">₹35.00</p>
+      <button class="btn small add-to-cart" data-name="Product Three" data-price="35">Add to Cart</button>
+    </article>
+
+  </div>
+</main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 CharmberryStudio</p>
+    </div>
+  </footer>
+  
+   <div id="toast" class="toast">Added to cart!</div>
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <a href="index.html" class="nav-item">
+    <img src="home.png" alt="Home" class="nav-icon">
+    <span class="label">Home</span>
+  </a>
+  <a href="shop.html" class="nav-item">
+    <img src="shop.png" alt="Shop" class="nav-icon">
+    <span class="label">Shop</span>
+  </a>
+  <a href="about.html" class="nav-item">
+    <img src="about.png" alt="About" class="nav-icon">
+    <span class="label">About</span>
+  </a>
+  <a href="contact.html" class="nav-item">
+    <img src="contact.png" alt="Contact" class="nav-icon">
+    <span class="label">Contact</span>
+  </a>
+  <a href="cart.html" class="nav-item">
+  <img src="cart.png" alt="Cart" class="nav-icon" >
+  <span class="label">Cart (<span id="bottom-cart-count">0</span>)</span>
+</a>
+</nav>
+<script src="script.js"></script>
+
+    </div>
+  </footer>
+
+</body>
+</html>
+
+

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Account – Charmberry Studio</title>
+
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Dancing+Script:wght@600&display=swap');
+
+/* ---------- BODY ---------- */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: url("cherry.avif") no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ---------- OVERLAY ---------- */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 240, 245, 0.35);
+  backdrop-filter: blur(20px);
+  z-index: 0;
+}
+
+/* ---------- FIXED HEADER ---------- */
+.account-bar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  padding: 15px 40px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(16px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 25px rgba(255, 182, 193, 0.4);
+  border-radius: 0 0 20px 20px;
+  z-index: 100;
+}
+
+.account-bar h1 {
+  font-size: 1.6em;
+  font-weight: 600;
+  margin: 0;
+  color: #ff5fa2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-bar h1::before {
+  content: "👤";
+  font-size: 1.2em;
+}
+
+/* ---------- BACK BUTTON ---------- */
+.back-btn {
+  position: fixed;
+  top: 90px;
+  left: 40px;
+  padding: 10px 22px;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 192, 203, 0.3);
+  backdrop-filter: blur(15px);
+  color: #fff;
+  font-size: 0.9em;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255, 182, 193, 0.4);
+  transition: all 0.3s ease;
+  animation: floaty 3s ease-in-out infinite;
+  z-index: 99;
+}
+
+.back-btn:hover {
+  transform: scale(1.08);
+  background: rgba(255, 192, 203, 0.5);
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ---------- MAIN CARD ---------- */
+.glassy-card {
+  margin: 140px auto 60px; /* ensures card starts below header */
+  padding: 25px 30px;
+  width: min(85%, 380px); /* smaller for PC */
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 25px;
+  backdrop-filter: blur(22px);
+  box-shadow: 0 8px 32px rgba(255, 182, 193, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #333;
+  animation: fadeIn 0.6s ease-in-out;
+  z-index: 10;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.avatar {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: rgba(255, 182, 193, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8em;
+}
+
+h2 {
+  margin-bottom: 8px;
+  color: #ff5fa2;
+  font-size: 1.25em;
+}
+
+p {
+  font-size: 0.9em;
+  margin: 5px 0;
+}
+
+.account-section {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  text-align: left;
+}
+
+.account-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05em;
+  color: #ff5fa2;
+}
+
+.account-section:nth-child(1) h3::before { content: "📦"; }
+.account-section:nth-child(2) h3::before { content: "🏠"; }
+
+/* ---------- BUTTON ---------- */
+.glassy-btn {
+  display: block;
+  width: 100%;
+  margin: 25px auto 0;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 35px;
+  background: rgba(255, 182, 193, 0.3);
+  backdrop-filter: blur(14px);
+  color: #ff5fa2;
+  font-weight: 600;
+  font-size: 0.95em;
+  cursor: pointer;
+  box-shadow: 0 6px 25px rgba(255, 182, 193, 0.35);
+  transition: all 0.3s ease;
+}
+
+.glassy-btn:hover {
+  background: rgba(255, 182, 193, 0.5);
+  transform: scale(1.05);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .account-bar { padding: 10px 20px; }
+  .back-btn { top: 75px; left: 20px; font-size: 0.85em; }
+  .glassy-card { margin: 130px auto 40px; width: 70%; padding: 20px; }
+  .avatar { width: 60px; height: 60px; font-size: 1.6em; }
+  h2 { font-size: 1.1em; }
+}
+
+@media (max-width: 400px) {
+  .glassy-card { width: 92%; padding: 18px; border-radius: 20px; }
+  .glassy-btn { padding: 9px 20px; font-size: 0.9em; }
+}
+</style>
+
+</head>
+
+<body>
+  <div class="overlay"></div>
+
+  <div class="account-bar">
+    <h1>My Account</h1>
+  </div>
+
+  <button class="back-btn" id="back-btn">← Back</button>
+
+  <main class="account-container glassy-card">
+    <div class="avatar">🍓</div>
+    <h2>Welcome, <span id="user-name">Loading...</span> ✨</h2>
+    <p><strong>Email:</strong> <span id="user-email"></span></p>
+    <p><strong>UID:</strong> <span id="user-uid"></span></p>
+
+    <section class="account-section">
+      <h3>My Orders</h3>
+      <p>No orders yet 💌</p>
+    </section>
+
+    <section class="account-section">
+      <h3>Saved Addresses</h3>
+      <p>Nothing saved yet 🏠</p>
+    </section>
+
+    <button id="logout-btn" class="glassy-btn">Logout</button>
+  </main>
+
+  <script type="module">
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-auth.js";
+    import { auth } from "./firebaseConfig.js";
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("user-name").textContent = user.displayName || "User";
+        document.getElementById("user-email").textContent = user.email;
+        document.getElementById("user-uid").textContent = user.uid;
+      } else {
+        window.location.href = "login1.html";
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      signOut(auth).then(() => {
+        window.location.href = "index.html";
+      });
+    });
+
+    document.getElementById("back-btn").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CharmingBerryStudio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <div class="container header-inner">
+    
+
+    <!-- Centered Logo -->
+    <div class="logo-container">
+      <a href="index.html">
+        <img src="PSD Share text style.png" alt="Charmberry Studio" class="logo">
+      </a>
+    </div>
+
+    <nav class="main-nav" id="nav">
+  <ul>
+    <li>
+      <a href="login1.html">
+        <img src="login1_imresizer (3).png" class="login-icon" alt="Login">
+        <span class="nav-label">Login</span>
+      </a>
+    </li>
+    <li>
+      <a href="index.html">
+        <img src="home.png" alt="Home">
+        <span class="nav-label">Home</span>
+      </a>
+    </li>
+    <li>
+      <a href="shop.html">
+        <img src="shop.png" alt="Shop">
+        <span class="nav-label">Shop</span>
+      </a>
+    </li>
+    <li>
+      <a href="cart.html">
+        <img src="cart.png" alt="Cart">
+        <span class="nav-label">Cart</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+
+    <!-- Cute Glassy Menu Button -->
+    <button class="menu-btn" id="menuBtn">
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+    </button>
+
+  </div>
+</header>
+<main>
+  <section class="product-container">
+    <div class="slider">
+  <img src="product designs/Black Solid 1 Comp 1_00000_LE_upscale_magic_x4_strength_100_similarity_70 (1).jpg" class="slide active" alt="Charm 1">
+  <img src="product designs/563073564_1583006276194611_254655474773055315_n_LE_upscale_magic_x4_strength_70_similarity_50_tone_enhance_30_color_enhance_30.png" class="slide" alt="Charm 2">
+  <img src="product designs/566546265_1161822149201157_7426460581991183166_n_LE_upscale_magic_x2_strength_70_similarity_40.jpg" class="slide" alt="Charm 3">
+
+  <button class="prev">‹</button>
+  <button class="next">›</button>
+</div>
+
+
+    <div class="product-details">
+      <h1>Black & White Bag Charm</h1>
+      <div class="subtitle">Handcrafted with love 🌸</div>
+      <div class="rating-display">Average Rating: <span id="avgRating">4.2</span> ★</div>
+      <div class="price">₹150</div>
+      <div class="stock">In Stock</div>
+
+      <ul class="highlights">
+        <li><span>✨</span> <b>Material:</b> Crystal Resin with sparkly dust</li>
+        <li><span>🎀</span> <b>Charm Size:</b> 3.5 cm handcrafted bow design</li>
+        <li><span>💎</span> <b>Details:</b> Each piece uniquely hand-cast and polished</li>
+        <li><span>🚚</span> <b>Shipping:</b> Free above ₹999 + cute gift wrap</li>
+      </ul>
+
+      <div class="buttons">
+        <button class="btn buy" onclick="sparkle(event)">Buy Now</button>
+        <button class="btn cart" onclick="sparkle(event)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="review-section">
+  <h2>🌸 Customer Reviews</h2>
+
+  <!-- ⭐ Review Summary -->
+  <div class="review-summary">
+    <div class="avg-rating">
+      <h3 id="avgRating">4.8</h3>
+      <div class="stars">
+        ★★★★★
+      </div>
+      <p>Based on <span id="reviewCount">12</span> reviews</p>
+    </div>
+    <button class="btn write-review" onclick="toggleReviewForm()">Write a Review</button>
+  </div>
+
+  <!-- 📝 Review Form -->
+  <form class="review-form hidden" id="reviewForm">
+    <h3>Share your thoughts 💬</h3>
+    <div class="star-input" id="starRating">
+      <span class="star inactive" data-value="1">★</span>
+      <span class="star inactive" data-value="2">★</span>
+      <span class="star inactive" data-value="3">★</span>
+      <span class="star inactive" data-value="4">★</span>
+      <span class="star inactive" data-value="5">★</span>
+    </div>
+
+    <input type="text" id="name" placeholder="Your name" required>
+    <textarea id="review" rows="4" placeholder="Write your review..." required></textarea>
+    <input type="file" id="photo" accept="image/*" multiple>
+    <button type="submit" class="btn submit-review">Submit Review</button>
+  </form>
+
+  <!-- 💕 Review List -->
+  <div id="reviewList" class="review-list"></div>
+</section>
+</main>
+
+<footer>© 2025 Charmberry Studio | Made with love 💕</footer>
+
+<script>
+/* --- Sparkle --- */
+function sparkle(e) {
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    document.body.appendChild(s);
+    s.style.left = e.pageX + (Math.random()*40-20)+'px';
+    s.style.top = e.pageY + (Math.random()*40-20)+'px';
+    setTimeout(()=>s.remove(), 1500);
+  }
+}
+
+/* --- Rating + Review Logic --- */
+let totalRatings = 4.2, ratingCount = 20;
+const avgRatingEl = document.getElementById('avgRating');
+const stars = document.querySelectorAll('#starRating .star');
+let selectedRating = 0;
+stars.forEach(star=>{
+  star.addEventListener('click', ()=>{
+    selectedRating = parseInt(star.dataset.value);
+    stars.forEach(s => s.classList.toggle('inactive', parseInt(s.dataset.value) > selectedRating));
+  });
+});
+
+document.getElementById('reviewForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim() || "Anonymous";
+  const review = document.getElementById('review').value.trim();
+  const photos = document.getElementById('photo').files;
+  const div = document.createElement('div');
+  div.className = 'review-card';
+  div.innerHTML = `<strong>${name}</strong> – ${selectedRating || 5}★<p>${review}</p>`;
+  for (let file of photos) {
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(file);
+    div.appendChild(img);
+  }
+  document.getElementById('reviewList').prepend(div);
+  if(selectedRating>0){
+    totalRatings += selectedRating;
+    ratingCount++;
+    avgRatingEl.textContent = (totalRatings/ratingCount).toFixed(1);
+  }
+  e.target.reset();
+  selectedRating=0;
+  stars.forEach(s=>s.classList.add('inactive'));
+});
+</script>
+<!-- 🌸 Frosted Glassy Bottom Navigation -->
+<nav class="bottom-nav">
+  <a href="index.html" class="nav-item">
+    <img src="home.png" alt="Home" class="nav-icon">
+    <span class="label">Home</span>
+  </a>
+  <a href="shop.html" class="nav-item">
+    <img src="shop.png" alt="Shop" class="nav-icon">
+    <span class="label">Shop</span>
+  </a>
+  <a href="about.html" class="nav-item">
+    <img src="about.png" alt="About" class="nav-icon">
+    <span class="label">About</span>
+  </a>
+  <a href="contact.html" class="nav-item">
+    <img src="contact.png" alt="Contact" class="nav-icon">
+    <span class="label">Contact</span>
+  </a>
+  <a href="cart.html" class="nav-item">
+    <img src="cart.png" alt="Cart" class="nav-icon">
+    <span class="label">Cart (<span id="bottom-cart-count">0</span>)</span>
+  </a>
+</nav>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const slides = document.querySelectorAll(".slide");
+  const prevBtn = document.querySelector(".prev");
+  const nextBtn = document.querySelector(".next");
+  let index = 0;
+
+  function showSlide(i) {
+    slides.forEach((slide, n) => {
+      slide.classList.toggle("active", n === i);
+    });
+  }
+
+  function nextSlide() {
+    index = (index + 1) % slides.length;
+    showSlide(index);
+  }
+
+  function prevSlide() {
+    index = (index - 1 + slides.length) % slides.length;
+    showSlide(index);
+  }
+
+  nextBtn.addEventListener("click", nextSlide);
+  prevBtn.addEventListener("click", prevSlide);
+
+  // 🌸 no auto-slide now — peaceful & still
+});
+</script>
+<script>
+function toggleReviewForm() {
+  document.getElementById("reviewForm").classList.toggle("hidden");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  let totalRatings = 4.8, ratingCount = 12;
+  const avgRatingEl = document.getElementById("avgRating");
+  const reviewCountEl = document.getElementById("reviewCount");
+  const stars = document.querySelectorAll("#starRating .star");
+  let selectedRating = 0;
+
+  stars.forEach(star => {
+    star.addEventListener("click", () => {
+      selectedRating = parseInt(star.dataset.value);
+      stars.forEach(s => s.classList.toggle("inactive", parseInt(s.dataset.value) > selectedRating));
+    });
+  });
+
+  document.getElementById("reviewForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim() || "Anonymous";
+    const review = document.getElementById("review").value.trim();
+    const photos = document.getElementById("photo").files;
+    const div = document.createElement("div");
+    div.className = "review-card";
+    div.innerHTML = `<strong>${name}</strong> – ${selectedRating || 5}★<p>${review}</p>`;
+    for (let file of photos) {
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      div.appendChild(img);
+    }
+    document.getElementById("reviewList").prepend(div);
+
+    // Update stats
+    if (selectedRating > 0) {
+      totalRatings += selectedRating;
+      ratingCount++;
+      avgRatingEl.textContent = (totalRatings / ratingCount).toFixed(1);
+      reviewCountEl.textContent = ratingCount;
+    }
+
+    // Reset form
+    e.target.reset();
+    selectedRating = 0;
+    stars.forEach(s => s.classList.add("inactive"));
+    toggleReviewForm();
+  });
+});
+</script>
+
+</body>
+</html>

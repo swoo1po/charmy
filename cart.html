@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your Cart - CharmberryStudio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <div class="container header-inner">
+    
+
+    <!-- Centered Logo -->
+    <div class="logo-container">
+      <a href="index.html">
+        <img src="PSD Share text style.png" alt="Charmberry Studio" class="logo">
+      </a>
+    </div>
+
+    <nav class="main-nav" id="nav">
+  <ul>
+    <li>
+      <a href="login1.html">
+        <img src="login1_imresizer (3).png" alt="Login">
+        <span class="nav-label">Login</span>
+      </a>
+    </li>
+    <li>
+      <a href="index.html">
+        <img src="home.png" alt="Home">
+        <span class="nav-label">Home</span>
+      </a>
+    </li>
+    <li>
+      <a href="shop.html">
+        <img src="shop.png" alt="Shop">
+        <span class="nav-label">Shop</span>
+      </a>
+    </li>
+    <li>
+      <a href="cart.html">
+        <img src="cart.png" alt="Cart">
+        <span class="nav-label">Cart</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+
+    <!-- Cute Glassy Menu Button -->
+    <button class="menu-btn" id="menuBtn">
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+    </button>
+
+  </div>
+</header>
+  <!-- Cart Section -->
+  <main class="container section">
+    <h2 class="cart-title">Your Shopping Cart</h2>
+    <div id="cart-container" class="cart-container">
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <p id="cart-total">Total: ₹0</p>
+        <button class="btn primary checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- Checkout Modal -->
+<div id="checkoutModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h2>Checkout 💖</h2>
+    <p>Checkout not connected yet.<br>Integrate <strong>Stripe</strong> or <strong>PayPal</strong> here.</p>
+    <button class="btn primary">OK</button>
+  </div>
+</div>
+ <!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <a href="index.html" class="nav-item">
+    <img src="home.png" alt="Home" class="nav-icon">
+    <span class="label">Home</span>
+  </a>
+  <a href="shop.html" class="nav-item">
+    <img src="shop.png" alt="Shop" class="nav-icon">
+    <span class="label">Shop</span>
+  </a>
+  <a href="about.html" class="nav-item">
+    <img src="about.png" alt="About" class="nav-icon">
+    <span class="label">About</span>
+  </a>
+  <a href="contact.html" class="nav-item">
+    <img src="contact.png" alt="Contact" class="nav-icon">
+    <span class="label">Contact</span>
+  </a>
+  <a href="cart.html" class="nav-item">
+  <img src="cart.png" alt="Cart" class="nav-icon" >
+  <span class="label">Cart (<span id="bottom-cart-count">0</span>)</span>
+</a>
+</nav>
+<script src="script.js"></script>
+
+    </div>
+  </footer>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 CharmberryStudio</p>
+    </div>
+  </footer>
+</body>
+</html>
